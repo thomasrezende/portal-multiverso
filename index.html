@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portal Multiverso - Notícias geek sobre anime, mangá, filmes e séries do universo nerd." />
+  <meta name="keywords" content="geek, anime, Jujutsu Kaisen, nerd, mangá, portal de notícias" />
+  <meta name="author" content="Portal Multiverso" />
+  <title>Portal Multiverso | Notícias do Universo Geek</title>
+  <link rel="stylesheet" href="css/estilos.css" />
+</head>
+<body>
+
+  <header>
+    <h1>Portal Multiverso</h1>
+    <p class="subtitulo">Notícias do universo geek</p>
+  </header>
+
+  <nav aria-label="Navegação principal">
+    <a href="index.html">Início</a>
+    <a href="#noticias">Notícias</a>
+    <a href="#sobre">Sobre</a>
+  </nav>
+
+  <section class="carrossel" aria-label="Personagens em destaque">
+    <div class="carrossel-faixa" id="carrosselFaixa">
+
+      <div class="carrossel-item">
+        <h2>Yuji Itadori</h2>
+        <p>O Punho de Ferro do Mundo dos Feiticeiros</p>
+        <p class="carrossel-frase">"Quero morrer rodeado de pessoas."</p>
+      </div>
+
+      <div class="carrossel-item">
+        <h2>Megumi Fushiguro</h2>
+        <p>Mestre das Dez Sombras</p>
+        <p class="carrossel-frase">"Eu só salvo as pessoas que merecem ser salvas."</p>
+      </div>
+
+      <div class="carrossel-item">
+        <h2>Satoru Gojo</h2>
+        <p>O Mais Forte — Seis Olhos</p>
+        <p class="carrossel-frase">"Sou o mais forte do mundo."</p>
+      </div>
+
+      <div class="carrossel-item">
+        <h2>Hiromi Higuruma</h2>
+        <p>O Advogado da Sentença Mortal</p>
+        <p class="carrossel-frase">"A lei humana tem seus limites. Meu julgamento, não."</p>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="carrossel-controles" aria-label="Controles do carrossel">
+    <button onclick="moverCarrossel(-1)" aria-label="Anterior">&#8592;</button>
+    <button onclick="moverCarrossel(1)" aria-label="Próximo">&#8594;</button>
+  </div>
+
+  <main id="noticias">
+    <h2 class="secao-titulo">Últimas notícias</h2>
+
+    <div class="grid-noticias">
+
+      <article class="card-noticia">
+        <img
+          src="https://www.planocritico.com/wp-content/uploads/2026/03/planocriticojujutsukaiden-585x390.png"
+          alt="Cena do episódio 3x08 de Jujutsu Kaisen"
+        />
+        <div class="card-conteudo">
+          <span class="categoria">Anime · Crítica</span>
+          <h3>Jujutsu Kaisen 3x08: A Colônia de Tóquio n.2</h3>
+          <p>Um episódio preparativo denso, com o surgimento de Higuruma e a Expansão de Domínio mais original da temporada.</p>
+          <a href="noticia1.html">Ler crítica completa &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card-noticia">
+        <img
+          src="img/itadori.png"
+          alt="Yuji Itadori de costas acenando enquanto entra em um túnel"
+        />
+        <div class="card-conteudo">
+          <span class="categoria">Anime · Personagem</span>
+          <h3>Yuji Itadori: o coração da Colônia de Tóquio</h3>
+          <p>Como o protagonista demonstra sua essência protetora no episódio 8 durante o encontro com Rin Amai.</p>
+          <a href="noticia1.html">Ler crítica completa &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card-noticia">
+        <img
+          src="img/higuruma.png"
+          alt="Hiromi Higuruma estendendo a mão em sua Expansão de Domínio"
+        />
+        <div class="card-conteudo">
+          <span class="categoria">Anime · Análise</span>
+          <h3>Higuruma e a Sentença Mortal: quando o tribunal vira campo de batalha</h3>
+          <p>A Expansão de Domínio mais inusitada da temporada transforma justiça em técnica amaldiçoada.</p>
+          <a href="noticia1.html">Ler crítica completa &rarr;</a>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <section id="sobre" class="sobre-section">
+    <h2 class="secao-titulo">Sobre o portal</h2>
+    <div class="sobre-bloco">
+      <p>
+        O <strong style="color:#b8a0e8;">Portal Multiverso</strong> é um espaço dedicado à cultura geek.
+        Aqui você encontra críticas, análises e notícias sobre anime, mangá, filmes e séries.
+        Feito por fãs, para fãs.
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    <p class="citacao">"Não entre em pânico."</p>
+    <p class="citacao-fonte">— O Guia do Mochileiro das Galáxias, Douglas Adams</p>
+    <p class="copyright">&copy; 2026 Portal Multiverso</p>
+  </footer>
+
+  <script>
+    let atual = 0;
+    const itens = document.querySelectorAll('.carrossel-item');
+
+    function moverCarrossel(direcao) {
+      atual = (atual + direcao + itens.length) % itens.length;
+      document.getElementById('carrosselFaixa').style.transform = 'translateX(-' + (atual * 100) + '%)';
+    }
+
+    setInterval(() => moverCarrossel(1), 4000);
+  </script>
+
+</body>
+</html>
